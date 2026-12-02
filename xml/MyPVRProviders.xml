@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<defaultcontrol always="true">50</defaultcontrol>
-	<onload condition="Window.IsActive(RadioProviders)">SetFocus(39999)</onload>
+	<onload condition="$EXP[pvr_radio_providers]">SetFocus(39999)</onload>
 	<backgroundcolor>background</backgroundcolor>
 	<views>50</views>
 	<menucontrol>9000</menucontrol>
 	<controls>
 		<control type="group">
-			<visible>!Window.IsActive(RadioProviders)</visible>
+			<visible>!$EXP[pvr_radio_providers]</visible>
 		<include>DefaultBackground</include>
 		<include>NaraPageScrim</include>
 		<control type="group">
@@ -80,7 +80,7 @@
 			<include>HiddenObject</include>
 		</control>
 		</control>
-		<include content="UnavailableFeatureDialog" condition="Window.IsActive(RadioProviders)">
+		<include content="UnavailableFeatureDialog" condition="$EXP[pvr_radio_providers]">
 			<param name="header_label" value="$LOCALIZE[19021]" />
 			<param name="message_label" value="$LOCALIZE[31177]" />
 		</include>

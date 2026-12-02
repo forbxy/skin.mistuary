@@ -207,7 +207,8 @@
 						<onleft>5001</onleft>
 						<onright condition="!String.IsEmpty(ListItem.SetID)">5005</onright>
 						<onright condition="String.IsEmpty(ListItem.SetID)">5003</onright>
-						<onclick>SetFocus(5215)</onclick>
+						<onclick condition="$EXP[mistuary_kodi22]">SetFocus(5215)</onclick>
+						<onclick condition="!$EXP[mistuary_kodi22]">SendClick(14)</onclick>
 					</control>
 					<control type="image">
 						<left>12</left>

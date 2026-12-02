@@ -66,7 +66,7 @@
 							<height>30</height>
 							<font>font10</font>
 							<aligny>center</aligny>
-							<label>[I]$INFO[ListItem.PVRGroupOrigin][/I]</label>
+							<label>[I]$VAR[PVRGroupOriginLabel][/I]</label>
 							<textcolor>grey</textcolor>
 							<scroll>true</scroll>
 						</control>
@@ -109,7 +109,7 @@
 							<height>30</height>
 							<font>font10</font>
 							<aligny>center</aligny>
-							<label>[I]$INFO[ListItem.PVRGroupOrigin]$INFO[ListItem.Property(ClientName),: ,][/I]</label>
+							<label>[I]$VAR[PVRGroupOriginAndClientLabel][/I]</label>
 							<textcolor>$VAR[NaraDialogFocusLayoutTextColor13Var]</textcolor>
 							<selectedcolor>$VAR[NaraDialogFocusLayoutTextColor13Var]</selectedcolor>
 							<scroll>true</scroll>

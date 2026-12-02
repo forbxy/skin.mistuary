@@ -322,7 +322,7 @@
 				</content>
 			</control>
 		</control>
-		<include>VideoInfoVersionPicker</include>
+		<include content="VideoInfoVersionPicker" condition="$EXP[mistuary_kodi22]" />
 		<!-- 2026-11-19：相似影片继电器。必须在详情上下文里先把 URL 存进属性，
 		     再 Action(Back) 关模态详情，最后 ActivateWindow；顺序不能调换。 -->
 		<control type="button" id="5230">

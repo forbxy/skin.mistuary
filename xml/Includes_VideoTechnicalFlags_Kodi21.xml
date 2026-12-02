@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Omega reads stream labels directly for its text badges. -->
+	<include name="NaraTechnicalTextPill">
+		<param name="flag_visible">true</param>
+		<definition>
+			<control type="button">
+				<width>auto</width>
+				<height>36</height>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textoffsetx>14</textoffsetx>
+				<font>font_flag</font>
+				<textcolor>white</textcolor>
+				<focusedcolor>white</focusedcolor>
+				<disabledcolor>white</disabledcolor>
+				<texturefocus colordiffuse="4D000000" border="4">shapes/round4.png</texturefocus>
+				<texturenofocus colordiffuse="4D000000" border="4">shapes/round4.png</texturenofocus>
+				<label>[B][UPPERCASE]$PARAM[flag_label][/UPPERCASE][/B]</label>
+				<visible>$PARAM[flag_visible] + !Skin.HasSetting(hide_techflag_icons)</visible>
+				<enable>false</enable>
+			</control>
+		</definition>
+	</include>
+
+	<include name="VideoTechnicalFlagsForItem">
+		<definition>
+			<include content="NaraTechnicalTextPill">
+				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].VideoResolution)" />
+				<param name="flag_label" value="$INFO[$PARAM[item].VideoResolution]" />
+			</include>
+			<include content="NaraTechnicalTextPill">
+				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].HdrType)" />
+				<param name="flag_label" value="$INFO[$PARAM[item].HdrType]" />
+			</include>
+			<include content="NaraTechnicalTextPill">
+				<param name="flag_visible" value="$PARAM[visible] + String.IsEmpty($PARAM[item].HdrType) + !String.IsEmpty($PARAM[item].Property(HdrType.1))" />
+				<param name="flag_label" value="$INFO[$PARAM[item].Property(HdrType.1)]" />
+			</include>
+			<include content="NaraTechnicalTextPill">
+				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].Property(HdrType.2)) + !String.IsEqual($PARAM[item].Property(HdrType.2),$PARAM[item].HdrType) + !String.IsEqual($PARAM[item].Property(HdrType.2),$PARAM[item].Property(HdrType.1))" />
+				<param name="flag_label" value="$INFO[$PARAM[item].Property(HdrType.2)]" />
+			</include>
+			<include content="NaraTechnicalTextPill">
+				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].VideoCodec)" />
+				<param name="flag_label" value="$INFO[$PARAM[item].VideoCodec]" />
+			</include>
+			<include content="NaraTechnicalTextPill">
+				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].AudioCodec)" />
+				<param name="flag_label" value="$INFO[$PARAM[item].AudioCodec]" />
+			</include>
+			<include content="NaraTechnicalTextPill">
+				<param name="flag_visible" value="$PARAM[visible] + !String.IsEmpty($PARAM[item].AudioChannels)" />
+				<param name="flag_label" value="$INFO[$PARAM[item].AudioChannels,, ch]" />
+			</include>
+		</definition>
+	</include>
+</includes>

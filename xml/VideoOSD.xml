@@ -21,6 +21,7 @@
 			<bottom>0</bottom>
 			<height>160</height>
 			<visible>![Window.IsVisible(SliderDialog) | Window.IsVisible(1110) | Window.IsVisible(osdaudiosettings) | Window.IsVisible(osdvideosettings) | Window.IsVisible(VideoBookmarks) | Window.IsVisible(playerprocessinfo) | Window.IsVisible(osdcmssettings) | Window.IsVisible(PVROSDChannels) | Window.IsVisible(pvrchannelguide)]</visible>
+				<include>NaraOSDNativeSubtitleVisibility</include>
 			<animation effect="fade" time="200">VisibleChange</animation>
 			<!-- 原来是一条实心深色横条；改成和音乐播放条一样的自下而上渐变压暗，
 			     只压底部 220px，画面亮的时候也不会有硬边。 -->
@@ -127,14 +128,14 @@
 						<include content="NaraVideoOSDButton">
 							<param name="texture" value="osd/nara/audio.png"/>
 						</include>
-						<onclick>DialogSelectAudio</onclick>
+							<include>NaraSelectAudioAction</include>
 						<enable>Integer.IsGreater(VideoPlayer.AudioStreamCount,1)</enable>
 					</control>
 					<control type="radiobutton" id="70043">
 						<include content="NaraVideoOSDButton">
 							<param name="texture" value="osd/nara/subtitles.png"/>
 						</include>
-						<onclick>DialogSelectSubtitle</onclick>
+							<include>NaraSelectSubtitleAction</include>
 						<enable>VideoPlayer.HasSubtitles</enable>
 					</control>
         </control>

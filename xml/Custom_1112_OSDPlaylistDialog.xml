@@ -36,9 +36,7 @@
 				<onright condition="!Integer.IsGreater(Container(6).NumItems,10)">noop</onright>
 				<pagecontrol>61</pagecontrol>
 				<focusposition>4</focusposition>
-				<startmovement>4</startmovement>
-				<endmovement>5</endmovement>
-				<aligny>top</aligny>
+					<include>NaraPlaylistFocusMovement</include>
 				<scrolltime>200</scrolltime>
 				<include>NaraStreamDialogVerticalOffset</include>
 				<itemlayout height="56" width="1000">

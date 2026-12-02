@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """详情页多版本面板契约。
 
-- 版本按钮 5004 不再直接弹原生对话框，而是进 5215 继电器 -> 5211 面板；
+- Kodi 22 的版本按钮 5004 进入 5215 继电器 -> 5211 面板，Kodi 21 打开原生版本管理；
 - 列表内容走官方节点 videodb://movies/titles/<DBID>/1/；
 - 卡片只显示源文件信息，管理按钮仍保留原生 SendClick(14) 兜底；
 - 只用官方 K22 属性，不引入魔改的 cornerradius/glass 标签。
@@ -22,13 +22,13 @@ class VersionsPanelTest(unittest.TestCase):
         cls.actions = (XML / "Includes_DialogVideoInfo_Actions.xml").read_text(encoding="utf-8")
 
     def test_picker_is_loaded_and_invoked(self):
-        self.assertIn('Includes_DialogVideoInfo_Versions.xml', (XML / "Includes.xml").read_text(encoding="utf-8"))
-        self.assertIn("<include>VideoInfoVersionPicker</include>", self.info)
+        self.assertIn('Includes_DialogVideoInfo_Versions.xml', (XML / "Includes_Kodi22.xml").read_text(encoding="utf-8"))
+        self.assertIn('<include content="VideoInfoVersionPicker" condition="$EXP[mistuary_kodi22]" />', self.info)
 
     def test_versions_button_opens_picker_relay(self):
         block = self.actions.split('<control type="button" id="5004">', 1)[1].split("</control>", 1)[0]
-        self.assertIn("<onclick>SetFocus(5215)</onclick>", block)
-        self.assertNotIn("<onclick>SendClick(14)</onclick>", block)
+        self.assertIn('<onclick condition="$EXP[mistuary_kodi22]">SetFocus(5215)</onclick>', block)
+        self.assertIn('<onclick condition="!$EXP[mistuary_kodi22]">SendClick(14)</onclick>', block)
 
     def test_list_uses_official_versions_node(self):
         self.assertIn("videodb://movies/titles/$INFO[ListItem.DBID]/1/", self.versions)

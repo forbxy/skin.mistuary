@@ -9,7 +9,7 @@
 `--orphans` / `--dead` 是**报告模式**，永远返回 0（只提示，不进 CI 闸门）。
 
 退出码：发现"硬错误"（XML 解析失败、缺失 include / 变量 / 字体 / 贴图、
-$MAP 与 addon.xml 的 xbmc.gui 版本不匹配）返回 1；只有软提示（皮肤字符串缺失）返回 0。
+Kodi 21 能加载含 $MAP 的 XML）返回 1；只有软提示（皮肤字符串缺失）返回 0。
 `--strict` 时软提示也算失败。
 
 皮肤设置的"有读无写 / 有写无读"只做提示，不影响退出码——设置可能由外部
@@ -93,8 +93,29 @@ FORK_ATTRS = [
     "playbacktarget", "checkautoplaynextitem", "focusplaying",
 ]
 
-# 只在 Kodi 22 才有的写法；addon.xml 声明 xbmc.gui 5.18.0 后才允许使用。
+# Kodi 21 会尝试解析它能加载的 XML，包含这些表达式的文件须在加载前分流。
 KODI22_ONLY = ["$MAP[", "$ESCMAP["]
+KODI21_CONDITION = "Integer.IsLess(System.BuildVersionShort,22)"
+KODI22_CONDITION = "Integer.IsGreaterOrEqual(System.BuildVersionShort,22)"
+
+
+def reachable_xml(roots: dict[str, ET.Element], skip_condition: str) -> set[str]:
+    """沿 Kodi 的文件 include 查找某一版本能加载的 XML。"""
+    pending = ["Includes.xml", *(name for name, root in roots.items() if root.tag == "window")]
+    loaded: set[str] = set()
+    while pending:
+        name = pending.pop()
+        if name in loaded or name not in roots:
+            continue
+        loaded.add(name)
+        root = roots[name]
+        # 只有 <includes> 根节点的文件 include 会在读取文件之前检查条件。
+        gated = set()
+        if root.tag == "includes":
+            gated.update(root.findall(f"./include[@condition='{skip_condition}']"))
+        pending.extend(node.attrib["file"] for node in root.iterfind(".//include[@file]")
+                       if node not in gated)
+    return loaded
 
 # Kodi 的 GUIControlFactory::GetTexture 只解析这些属性，其余一律静默忽略。
 # fallback= 是 Kodi 22 新增的贴图级兜底（官方 Estuary 22 大量使用），
@@ -229,6 +250,7 @@ def main() -> int:
     texture_attr_hits: dict[str, list[str]] = defaultdict(list)
     parse_errors: list[str] = []
     raw_texts: list[tuple[str, str]] = []
+    roots: dict[str, ET.Element] = {}
 
     for path in files:
         raw = path.read_text(encoding="utf-8", errors="replace")
@@ -240,6 +262,7 @@ def main() -> int:
             continue
 
         root = tree.getroot()
+        roots[path.name] = root
         for node in root.iter():
             tag = node.tag
             if tag == "include" and node.get("name"):
@@ -325,9 +348,13 @@ def main() -> int:
     print(f"\n## 仅 Kodi 22 支持的写法：{len(kodi22_hits)} 类")
     for token, where in sorted(kodi22_hits.items()):
         print(f"  - {token}  ← {', '.join(sorted(set(where)))}")
+    unguarded_maps = set()
     if kodi22_hits and not MAP_SUPPORTED:
-        print("  ! 用了 $MAP，但 addon.xml 的 xbmc.gui 版本低于 5.18.0；"
-              "Kodi 21 上会原样显示表达式文本")
+        kodi22_files = reachable_xml(roots, KODI21_CONDITION) - reachable_xml(roots, KODI22_CONDITION)
+        unguarded_maps = {name for names in kodi22_hits.values() for name in names
+                          if name not in kodi22_files}
+        for name in sorted(unguarded_maps):
+            print(f"  ! {name} 中的映射表达式须放在仅 Kodi 22 加载的文件里")
 
     print(f"\n## Kodi 不解析的 <texture> 属性：{len(texture_attr_hits)} 类")
     if texture_attr_hits:
@@ -389,7 +416,7 @@ def main() -> int:
         print("\n## 贴图引用总数", len(textures_used))
 
     if (parse_errors or missing_include or missing_var or missing_font or missing_texture
-            or (kodi22_hits and not MAP_SUPPORTED)):
+            or unguarded_maps):
         return 1
     if strict and missing_loc:
         return 1

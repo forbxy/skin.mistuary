@@ -104,9 +104,9 @@
 					<param name="foreground" value="$PARAM[foreground]" />
 				</include>
 				<include content="VideoOSDInfoBadge">
-					<param name="label" value="$INFO[VideoPlayer.AudioChannels(DefaultLayout)]" />
+					<param name="label" value="$VAR[NaraVideoPlayerAudioChannelsVar]" />
 					<param name="maxwidth" value="80" />
-					<param name="visible" value="!String.IsEmpty(VideoPlayer.AudioChannels(DefaultLayout))" />
+					<param name="visible" value="$EXP[nara_osd_audio_channels_available]" />
 					<param name="surface" value="$PARAM[surface]" />
 					<param name="foreground" value="$PARAM[foreground]" />
 				</include>

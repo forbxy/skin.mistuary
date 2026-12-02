@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<expression name="nara_select_special_layout">Window.IsActive(gamesaves) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(ingamesaves)</expression>
+	<expression name="nara_osd_audio_channels_available">!String.IsEmpty(VideoPlayer.AudioChannels)</expression>
+	<include name="NaraDialogSelectPrimaryLayouts">
+		<include condition="!$EXP[nara_select_special_layout] + !$EXP[nara_settings_context]">DefaultDialogSelectLayout</include>
+	</include>
+	<include name="NaraDialogSelectSettingsLayout">
+		<include condition="!$EXP[nara_select_special_layout] + $EXP[nara_settings_context]">NaraSettingsSelectLayout</include>
+	</include>
+	<include name="NaraSelectAudioAction">
+		<onclick>ActivateWindow(osdaudiosettings)</onclick>
+	</include>
+	<include name="NaraSelectSubtitleAction">
+		<onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+	</include>
+	<include name="NaraSelectVideoButton">
+		<definition />
+	</include>
+	<include name="NaraOSDNativeSubtitleVisibility">
+		<visible>!Window.IsVisible(osdsubtitlesettings)</visible>
+	</include>
+	<include name="NaraPlaylistFocusMovement">
+		<movement>4</movement>
+	</include>
+	<include name="NaraPlaybackBookmarkMarkers">
+		<definition />
+	</include>
+	<variable name="NaraProcessVideoBitrateVar">
+		<value>$INFO[VideoPlayer.VideoBitrate,, kb/s]</value>
+	</variable>
+	<variable name="NaraProcessAudioBitrateVar">
+		<value>$INFO[VideoPlayer.AudioBitrate,, kb/s]</value>
+	</variable>
+	<include name="NaraProcessQueueRows">
+		<definition />
+	</include>
+</includes>

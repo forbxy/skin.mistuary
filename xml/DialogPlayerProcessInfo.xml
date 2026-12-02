@@ -139,7 +139,7 @@
 				<include content="NaraProcessInfoRow">
 					<param name="width" value="600" />
 					<param name="label" value="$LOCALIZE[31636]" />
-					<param name="value" value="$INFO[Player.Process(videolivebitrate)]$INFO[VideoPlayer.VideoBitrate, / , kb/s]" />
+					<param name="value" value="$VAR[NaraProcessVideoBitrateVar]" />
 				</include>
 				<include content="NaraProcessInfoRow">
 					<param name="width" value="600" />
@@ -199,7 +199,7 @@
 				<include content="NaraProcessInfoRow">
 					<param name="width" value="600" />
 					<param name="label" value="$LOCALIZE[31636]" />
-					<param name="value" value="$INFO[Player.Process(audiolivebitrate)]$INFO[VideoPlayer.AudioBitrate, / , kb/s]" />
+					<param name="value" value="$VAR[NaraProcessAudioBitrateVar]" />
 				</include>
 				<include content="NaraProcessInfoRow">
 					<param name="width" value="600" />
@@ -238,20 +238,7 @@
 					<param name="value" value="$INFO[Player.CacheLevel,,%]" />
 					<param name="info" value="Player.CacheLevel" />
 				</include>
-				<include content="NaraProcessDualMeterRow">
-					<param name="width" value="600" />
-					<param name="label" value="$LOCALIZE[31650]" />
-					<param name="value" value="$INFO[Player.Process(videoqueuelevel),,%] / $INFO[Player.Process(videoqueuedatalevel),,%]" />
-					<param name="info1" value="Player.Process(videoqueuelevel)" />
-					<param name="info2" value="Player.Process(videoqueuedatalevel)" />
-				</include>
-				<include content="NaraProcessDualMeterRow">
-					<param name="width" value="600" />
-					<param name="label" value="$LOCALIZE[31651]" />
-					<param name="value" value="$INFO[Player.Process(audioqueuelevel),,%] / $INFO[Player.Process(audioqueuedatalevel),,%]" />
-					<param name="info1" value="Player.Process(audioqueuelevel)" />
-					<param name="info2" value="Player.Process(audioqueuedatalevel)" />
-				</include>
+				<include>NaraProcessQueueRows</include>
 			</control>
 
 			<control type="group">

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <includes>
 	<expression name="listitem_has_episode_info">!String.IsEmpty(ListItem.Episode) | !String.IsEmpty(ListItem.EpisodeName) | !String.IsEmpty(ListItem.Season)</expression>
-	<expression name="listitem_has_epg_event_info">!String.IsEmpty(ListItem.EpgEventTitle) | !String.IsEmpty(ListItem.TitleExtraInfo) | $EXP[listitem_has_episode_info]</expression>
+	<expression name="listitem_has_epg_event_info">!String.IsEmpty(ListItem.EpgEventTitle) | $EXP[mistuary_pvr_title_has_extrainfo] | $EXP[listitem_has_episode_info]</expression>
 	<include name="PVRListItemLayout">
 		<param name="textcolor">text_primary</param>
 		<definition>
@@ -243,7 +243,7 @@
 						<font>font10</font>
 						<aligny>center</aligny>
 						<textcolor>grey</textcolor>
-						<label>[I]$INFO[ListItem.PVRClientName]$INFO[ListItem.PVRInstanceName, (,)][/I]</label>
+						<label>[I]$VAR[PVRChannelClientLabel][/I]</label>
 					</control>
 				</itemlayout>
 				<focusedlayout height="70" width="446">
@@ -281,7 +281,7 @@
 						<height>30</height>
 						<font>font10</font>
 						<aligny>center</aligny>
-						<label>[I]$INFO[ListItem.PVRClientName]$INFO[ListItem.PVRInstanceName, (,)][/I]</label>
+						<label>[I]$VAR[PVRChannelClientLabel][/I]</label>
 						<textcolor>$PARAM[focus_textcolor]</textcolor>
 					</control>
 				</focusedlayout>
@@ -480,7 +480,7 @@
 					<top>465</top>
 					<width>830</width>
 					<bottom>$PARAM[bottom]</bottom>
-					<label>$VAR[PVRInstanceName,,[CR]]$INFO[ListItem.MediaProviders,[COLOR grey]$LOCALIZE[19334]:[/COLOR] ,[CR]]$VAR[FlagLabel,,[CR]]$INFO[ListItem.Genre,[COLOR grey]$LOCALIZE[515]:[/COLOR] ,[CR]]$INFO[ListItem.ParentalRatingCode,[COLOR grey]$LOCALIZE[31017]: [/COLOR],[CR]]$INFO[ListItem.TimerType,[COLOR grey]$LOCALIZE[803]:[/COLOR] ,[CR]]$VAR[RecordingSizeLabel]$VAR[ExpirationDateTimeLabel]$INFO[ListItem.Plot,[CR]]</label>
+					<label>$VAR[PVRInstanceName,,[CR]]$VAR[PVRMediaProvidersLabel,,[CR]]$VAR[FlagLabel,,[CR]]$INFO[ListItem.Genre,[COLOR grey]$LOCALIZE[515]:[/COLOR] ,[CR]]$INFO[ListItem.ParentalRatingCode,[COLOR grey]$LOCALIZE[31017]: [/COLOR],[CR]]$INFO[ListItem.TimerType,[COLOR grey]$LOCALIZE[803]:[/COLOR] ,[CR]]$VAR[RecordingSizeLabel]$VAR[ExpirationDateTimeLabel]$INFO[ListItem.Plot,[CR]]</label>
 					<autoscroll delay="10000" time="3000" repeat="10000">Skin.HasSetting(autoscroll)</autoscroll>
 				</control>
 			</control>
@@ -617,8 +617,7 @@
 				<orientation>$PARAM[control_orientation]</orientation>
 				<pagecontrol>60</pagecontrol>
 				<scrolltime tween="quadratic" easing="out">300</scrolltime>
-				<timeblocks>170</timeblocks>
-				<minspertimeblock>1</minspertimeblock>
+				<include>EpgGridTimeBlocks</include>
 				<rulerunit>6</rulerunit>
 				<onleft>9000</onleft>
 				<onright>60</onright>
@@ -796,7 +795,7 @@
 			<width>830</width>
 			<height>20</height>
 			<font>font37</font>
-			<label>$INFO[PVR.ClientName]$INFO[PVR.InstanceName, (,)]</label>
+			<label>$VAR[PVRBackendNameLabel]</label>
 		</control>
 		<control type="group">
 			<visible>!Integer.IsGreater(PVR.BackendDiskspaceProgr,100)</visible>

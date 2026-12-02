@@ -26,60 +26,7 @@
 						<aspectratio>stretch</aspectratio>
 						<include>NaraDialogGlassTexture</include>
 					</control>
-					<control type="image">
-						<left>14</left>
-						<width>505</width>
-						<height>655</height>
-						<aligny>center</aligny>
-						<aspectratio>keep</aspectratio>
-						<texture>$VAR[NaraImgListItemChannelLogoDefDefaultTVShows]</texture>
-						<visible>!String.IsEmpty(ListItem.ChannelLogo) + String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.EpgEventIcon)</visible>
-					</control>
-					<control type="image">
-						<left>14</left>
-						<width>505</width>
-						<height>655</height>
-						<aligny>center</aligny>
-						<aspectratio>keep</aspectratio>
-						<texture>$VAR[NaraImgListItemEpgEventIconDefDefaultMovies]</texture>
-						<visible>String.IsEmpty(ListItem.ChannelLogo) + String.IsEmpty(ListItem.Art(thumb)) + !String.IsEmpty(ListItem.EpgEventIcon)</visible>
-					</control>
-					<control type="image">
-						<left>14</left>
-						<width>505</width>
-						<height>655</height>
-						<aspectratio>keep</aspectratio>
-						<aligny>center</aligny>
-						<texture>$VAR[NaraImgListItemArtThumbDefDefaultMovies]</texture>
-						<visible>String.IsEmpty(ListItem.ChannelLogo) + !String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.EpgEventIcon)</visible>
-					</control>
-					<control type="image">
-						<left>14</left>
-						<top>14</top>
-						<width>505</width>
-						<height>315</height>
-						<aspectratio>keep</aspectratio>
-						<texture>$VAR[NaraImgListItemChannelLogoDefDefaultTVShows]</texture>
-						<visible>!String.IsEmpty(ListItem.ChannelLogo) + [!String.IsEmpty(ListItem.Art(thumb)) | !String.IsEmpty(ListItem.EpgEventIcon)]</visible>
-					</control>
-					<control type="image">
-						<left>14</left>
-						<top>360</top>
-						<width>505</width>
-						<height>315</height>
-						<aspectratio>keep</aspectratio>
-						<texture>$VAR[NaraImgListItemEpgEventIconDefDefaultMovies]</texture>
-						<visible>!String.IsEmpty(ListItem.ChannelLogo) + String.IsEmpty(ListItem.Art(thumb)) + !String.IsEmpty(ListItem.EpgEventIcon)</visible>
-					</control>
-					<control type="image">
-						<left>14</left>
-						<top>360</top>
-						<width>505</width>
-						<height>315</height>
-						<aspectratio>keep</aspectratio>
-						<texture>$VAR[NaraImgListItemArtThumbDefDefaultMovies]</texture>
-						<visible>!String.IsEmpty(ListItem.ChannelLogo) + !String.IsEmpty(ListItem.Art(thumb)) + String.IsEmpty(ListItem.EpgEventIcon)</visible>
-					</control>
+					<include>PVRDialogArt</include>
 				</control>
 			</control>
 			<control type="group">
@@ -168,42 +115,14 @@
 						<param name="altlabel" value="$LOCALIZE[19029]: $INFO[ListItem.ChannelNumberLabel,(,) ]$INFO[ListItem.ChannelName]" />
 						<param name="visible" value="!String.IsEmpty(ListItem.ChannelNumberLabel) | !String.IsEmpty(ListItem.ChannelName)" />
 					</include>
-					<include content="InfoDialogMetadata">
-						<param name="control_id" value="151" />
-						<param name="label" value="[COLOR text_secondary]$LOCALIZE[31137]: [/COLOR]$INFO[ListItem.PVRClientName] $INFO[ListItem.PVRInstanceName, (,)]" />
-						<param name="altlabel" value="$LOCALIZE[31137]: $INFO[ListItem.PVRClientName] $INFO[ListItem.PVRInstanceName, (,)]" />
-						<param name="visible" value="!String.IsEmpty(ListItem.PVRClientName)" />
-					</include>
-					<include content="InfoDialogMetadata">
-						<param name="control_id" value="152" />
-						<param name="label" value="[COLOR text_secondary]$LOCALIZE[19334]: [/COLOR]$INFO[ListItem.MediaProviders]" />
-						<param name="altlabel" value="$LOCALIZE[19334]: $INFO[ListItem.MediaProviders]" />
-						<param name="visible" value="!String.IsEmpty(ListItem.MediaProviders)" />
-					</include>
+					<include condition="$EXP[mistuary_kodi22]">PVRDialogClientMetadata</include>
 					<include content="InfoDialogMetadata">
 						<param name="control_id" value="153" />
 						<param name="label" value="[COLOR text_secondary]$LOCALIZE[515]: [/COLOR]$INFO[ListItem.Genre]" />
 						<param name="altlabel" value="$LOCALIZE[515]: $INFO[ListItem.Genre]" />
 						<param name="visible" value="!String.IsEmpty(ListItem.Genre)" />
 					</include>
-					<include content="InfoDialogMetadata">
-						<param name="control_id" value="154" />
-						<param name="label" value="[COLOR text_secondary]$LOCALIZE[206]: [/COLOR]$INFO[ListItem.Cast(pipe)]" />
-						<param name="altlabel" value="$LOCALIZE[206]: $INFO[ListItem.Cast(pipe)]" />
-						<param name="visible" value="!String.IsEmpty(ListItem.Cast(pipe))" />
-					</include>
-					<include content="InfoDialogMetadata">
-						<param name="control_id" value="155" />
-						<param name="label" value="[COLOR text_secondary]$LOCALIZE[20339]: [/COLOR]$INFO[ListItem.Director(pipe)]" />
-						<param name="altlabel" value="$LOCALIZE[20339]: $INFO[ListItem.Director(pipe)]" />
-						<param name="visible" value="!String.IsEmpty(ListItem.Director(pipe))" />
-					</include>
-					<include content="InfoDialogMetadata">
-						<param name="control_id" value="156" />
-						<param name="label" value="[COLOR text_secondary]$LOCALIZE[20417]: [/COLOR]$INFO[ListItem.Writer(pipe)]" />
-						<param name="altlabel" value="$LOCALIZE[20417]: $INFO[ListItem.Writer(pipe)]" />
-						<param name="visible" value="!String.IsEmpty(ListItem.Writer(pipe))" />
-					</include>
+					<include>PVRDialogCredits</include>
 					<include content="InfoDialogMetadata">
 						<param name="control_id" value="157" />
 						<param name="label" value="[COLOR text_secondary]$VAR[FirstAiredLabel]: [/COLOR]$INFO[ListItem.Premiered]" />

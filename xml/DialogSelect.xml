@@ -6,14 +6,11 @@
 	<depth>DepthOSD</depth>
 	<controls>
 		<include>NaraDialogFanartBase</include>
-		<include condition="[![Window.IsActive(dialogselectvideo) | Window.IsActive(dialogselectaudio) | Window.IsActive(dialogselectsubtitle) | Window.IsActive(gamesaves) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(ingamesaves)]] + !$EXP[nara_settings_context]">DefaultDialogSelectLayout</include>
-		<include condition="Window.IsActive(dialogselectvideo)">VideoDialogSelectVideoLayout</include>
-		<include condition="Window.IsActive(dialogselectaudio)">VideoDialogSelectAudioLayout</include>
-		<include condition="Window.IsActive(dialogselectsubtitle)">VideoDialogSelectSubtitleLayout</include>
+		<include>NaraDialogSelectPrimaryLayouts</include>
 		<include content="UnavailableFeatureDialog" condition="Window.IsActive(gamesaves) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(ingamesaves)">
 			<param name="header_label" value="$LOCALIZE[15016]" />
 			<param name="message_label" value="$LOCALIZE[31178]" />
 		</include>
-		<include condition="[![Window.IsActive(dialogselectvideo) | Window.IsActive(dialogselectaudio) | Window.IsActive(dialogselectsubtitle) | Window.IsActive(gamesaves) | Window.IsActive(gamestretchmode) | Window.IsActive(gamevideofilter) | Window.IsActive(gamevideorotation) | Window.IsActive(ingamesaves)]] + $EXP[nara_settings_context]">NaraSettingsSelectLayout</include>
+		<include>NaraDialogSelectSettingsLayout</include>
 	</controls>
 </window>

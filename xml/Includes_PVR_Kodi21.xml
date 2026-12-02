@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<includes>
+	<expression name="pvr_radio_providers">false</expression>
+
+	<variable name="PVRGuideChannelLogo">
+		<value>$INFO[ListItem.Icon]</value>
+	</variable>
+	<variable name="PVRGroupOriginLabel">
+		<value />
+	</variable>
+	<variable name="PVRGroupOriginAndClientLabel">
+		<value>$INFO[ListItem.Property(ClientName)]</value>
+	</variable>
+	<variable name="PVRChannelClientLabel">
+		<value>$INFO[ListItem.Property(ClientName)]</value>
+	</variable>
+	<variable name="PVRMediaProvidersLabel">
+		<value />
+	</variable>
+	<variable name="PVRBackendNameLabel">
+		<value>$INFO[PVR.BackendName]</value>
+	</variable>
+
+	<include name="EpgGridTimeBlocks">
+		<timeblocks>34</timeblocks>
+	</include>
+
+	<include name="PVRDialogArt">
+		<control type="image">
+			<left>14</left>
+			<width>505</width>
+			<height>655</height>
+			<aligny>center</aligny>
+			<aspectratio>keep</aspectratio>
+			<texture>$VAR[NaraImgListitemIconDefDefaultTVShows]</texture>
+		</control>
+	</include>
+
+	<include name="PVRDialogCredits">
+		<include content="InfoDialogMetadata">
+			<param name="control_id" value="154" />
+			<param name="label" value="[COLOR text_secondary]$LOCALIZE[206]: [/COLOR]$INFO[ListItem.Cast]" />
+			<param name="altlabel" value="$LOCALIZE[206]: $INFO[ListItem.Cast]" />
+			<param name="visible" value="!String.IsEmpty(ListItem.Cast)" />
+		</include>
+		<include content="InfoDialogMetadata">
+			<param name="control_id" value="155" />
+			<param name="label" value="[COLOR text_secondary]$LOCALIZE[20339]: [/COLOR]$INFO[ListItem.Director]" />
+			<param name="altlabel" value="$LOCALIZE[20339]: $INFO[ListItem.Director]" />
+			<param name="visible" value="!String.IsEmpty(ListItem.Director)" />
+		</include>
+		<include content="InfoDialogMetadata">
+			<param name="control_id" value="156" />
+			<param name="label" value="[COLOR text_secondary]$LOCALIZE[20417]: [/COLOR]$INFO[ListItem.Writer]" />
+			<param name="altlabel" value="$LOCALIZE[20417]: $INFO[ListItem.Writer]" />
+			<param name="visible" value="!String.IsEmpty(ListItem.Writer)" />
+		</include>
+	</include>
+</includes>

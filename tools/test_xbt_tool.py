@@ -39,6 +39,17 @@ def build_xbt(entries, fmt=None):
     return bytes(out)
 
 
+class PackCompatibilityTests(unittest.TestCase):
+    def test_writes_kodi21_texture_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            media = Path(tmp) / "media"
+            media.mkdir()
+            Image.new("RGBA", (1, 1), (12, 34, 56, 78)).save(media / "pixel.png")
+            bundle = Path(tmp) / "Textures.xbt"
+            xbt_tool.pack(str(media), str(bundle))
+            self.assertEqual(bundle.read_bytes()[:5], b"XBTF2")
+
+
 class SafeTargetTests(unittest.TestCase):
     def test_rejects_parent(self):
         with tempfile.TemporaryDirectory() as tmp:

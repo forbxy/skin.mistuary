@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- Films and episodes supply their own streams. A TV show uses the caller's representative episode. -->
+	<include name="VideoTechnicalFlagsByPrefix">
+		<param name="visible">true</param>
+		<param name="item_prefix">ListItem</param>
+		<param name="episode_prefix">ListItem</param>
+		<definition>
+			<include content="VideoTechnicalFlagsForItem">
+				<param name="visible" value="$PARAM[visible] + !String.IsEqual($PARAM[item_prefix].DBType,tvshow)" />
+				<param name="item" value="$PARAM[item_prefix]" />
+			</include>
+			<include content="VideoTechnicalFlagsForItem">
+				<param name="visible" value="$PARAM[visible] + String.IsEqual($PARAM[item_prefix].DBType,tvshow)" />
+				<param name="item" value="$PARAM[episode_prefix]" />
+			</include>
+		</definition>
+	</include>
+</includes>

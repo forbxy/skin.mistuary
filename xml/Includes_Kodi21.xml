@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include file="Includes_VideoTechnicalFlags_Kodi21.xml" />
+	<include file="Variables_Kodi21.xml" />
+	<include file="Includes_PlaybackKodi21.xml" />
+	<include file="Includes_PVR_Kodi21.xml" />
+</includes>

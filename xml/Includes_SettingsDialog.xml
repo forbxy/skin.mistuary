@@ -144,7 +144,7 @@
 			</include>
 			<label>$LOCALIZE[31115]</label>
 			<label2>$VAR[ActiveVideoPlayerSubtitleLanguage]</label2>
-			<onclick>DialogSelectSubtitle</onclick>
+			<include>NaraSelectSubtitleAction</include>
 			<enable>VideoPlayer.HasSubtitles</enable>
 		</control>
 		<control type="button" id="22105">
@@ -154,19 +154,10 @@
 			</include>
 			<label>$LOCALIZE[31112]</label>
 			<label2>$VAR[ActiveVideoPlayerAudioLanguage]$VAR[AudioCodecVar, | ]$VAR[AudioChannelsVar, ]</label2>
-			<onclick>DialogSelectAudio</onclick>
+			<include>NaraSelectAudioAction</include>
 			<enable>Integer.IsGreater(VideoPlayer.AudioStreamCount,1)</enable>
 		</control>
-		<control type="button" id="22110">
-			<textcolor>text_primary</textcolor>
-			<include content="DialogSettingButton">
-				<param name="width" value="1000" />
-			</include>
-			<label>$LOCALIZE[31109]</label>
-			<label2>$VAR[VideoCodecVar]$VAR[VideoHDRTypeVar, | ]$INFO[VideoPlayer.VideoResolution, | ]$VAR[VideoResolutionTypeVar, ]</label2>
-			<onclick>DialogSelectVideo</onclick>
-			<enable>VideoPlayer.HasVideoVersions</enable>
-		</control>
+		<include>NaraSelectVideoButton</include>
 	</include>
 	<include name="SettingsDialogVideoSettingsContent">
 		<control type="button" id="22101">
@@ -546,6 +537,7 @@
 			<label>$LOCALIZE[855]</label>
 			<onclick>Skin.ToggleSetting(home_no_tv_recentlyaddedchannels_widget)</onclick>
 			<selected>!Skin.HasSetting(home_no_tv_recentlyaddedchannels_widget)</selected>
+			<visible>$EXP[mistuary_kodi22]</visible>
 		</control>
 	</include>
 </includes>

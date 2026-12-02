@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addon id="skin.mistuary" name="Mistuary" version="2.4.5" provider-name="wabisabi926">
 	<requires>
-		<import addon="xbmc.gui" version="5.18.0"/>
+		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="script.mistuary.helper" version="0.6.2"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
@@ -17,9 +17,9 @@
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
 		</assets>
-		<summary lang="zh">雾汐｜Kodi 22 轻量透明皮肤，需 Mistuary Helper；搭配 Emby for Kodi NextGen 可自动同步媒体库</summary>
-		<summary lang="en">Lightweight transparent skin for Kodi 22, requires Mistuary Helper; syncs your Emby library with Emby for Kodi NextGen</summary>
-		<description lang="zh">基于 Estuary N 改造的小而美皮肤，需要 Kodi 22 及以上。
+		<summary lang="zh">雾汐｜Kodi 21 和 22 轻量透明皮肤，需 Mistuary Helper；搭配 Emby for Kodi NextGen 可自动同步媒体库</summary>
+		<summary lang="en">Lightweight transparent skin for Kodi 21 and 22, requires Mistuary Helper; syncs your Emby library with Emby for Kodi NextGen</summary>
+		<description lang="zh">基于 Estuary N 改造的小而美皮肤，支持 Kodi 21.3 和 Kodi 22。
 硬依赖 Mistuary Helper，请先安装插件再切换皮肤。
 
 搭配 Emby for Kodi Next Gen（E4KNG）并登录，媒体库整体同步进 Kodi：
@@ -32,12 +32,12 @@ Mistuary Helper 提供：详情页豆瓣评分、媒体库封面同步、
 搜索走 Emby 服务端，支持中文 / 原名 / 全拼 / 首字母 / 英文人名 / 类型；
 搜索页支持全键盘输入与手机 App 文本注入。
 评分胶囊支持 TMDb / IMDb / 豆瓣，主评分四档可选，一行最多两颗；
-技术标识按分辨率 / HDR / 杜比视界档位 / 编码 / 声道图标化。
+Kodi 22 用图标显示技术标识，Kodi 21 用文字显示可用的规格。
 
 电视剧季视图即剧集详情版式，季标签与本季集卡片同屏。
 透黑 / 透白双主题，页面 / 弹窗 / 播放中三档透明度各 6 级；
 16:9 / 18:9 两种屏幕比例自适应（其他比例由 Kodi 缩放），另有音乐黑胶模式与电源菜单。</description>
-		<description lang="en">A compact, polished skin built on Estuary N. Requires Kodi 22 or newer.
+		<description lang="en">A compact, polished skin built on Estuary N for Kodi 21.3 and Kodi 22.
 Hard dependency on the Mistuary Helper add-on - install it before switching skins.
 
 With Emby for Kodi Next Gen installed and signed in, your library syncs into Kodi:
@@ -51,8 +51,8 @@ Kodi's native resume points. Custom movie and TV panels follow Kodi's native sel
 Search runs on the Emby server and matches Chinese titles, original titles, full pinyin,
 initials, English names and genres; the search page supports full keyboard input and
 text injection from mobile apps.
-Ratings from TMDb / IMDb / Douban, up to two capsules per row; technical flags are shown
-as icons (resolution, HDR, Dolby Vision profile, codecs, channels).
+Ratings from TMDb / IMDb / Douban, up to two capsules per row. Kodi 22 shows technical
+flags as icons, while Kodi 21 uses text for the available specifications.
 
 TV seasons open in a detail-style page with season tabs and episode cards on one screen.
 Dark and light transparent themes with six levels each for pages, popups and playback;

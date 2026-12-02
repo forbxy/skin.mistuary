@@ -1279,7 +1279,7 @@
 							<param name="widget_target" value="tvsearch"/>
 							<param name="list_id" value="12600"/>
 						</include>
-						<include content="WidgetListPVR" condition="System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentlyaddedchannels_widget)">
+						<include content="WidgetListPVR" condition="$EXP[mistuary_kodi22] + System.HasPVRAddon + !Skin.HasSetting(home_no_tv_recentlyaddedchannels_widget)">
 							<param name="content_path" value="pvr://channels/tv/*?view=dateadded"/>
 							<param name="sortby" value="dateadded"/>
 							<param name="sortorder" value="descending"/>

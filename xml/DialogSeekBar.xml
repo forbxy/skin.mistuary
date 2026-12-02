@@ -185,15 +185,11 @@
 				<righttexture colordiffuse="70FFFFFF">colors/white.png</righttexture>
 				<info>Player.Chapters</info>
 			</control>
-			<control type="ranges">
-				<left>122</left>
-				<right>122</right>
-				<top>42</top>
-				<height>4</height>
-				<texturebg border="3" colordiffuse="00FFFFFF">colors/white50.png</texturebg>
-				<righttexture colordiffuse="70FFFFFF">colors/white.png</righttexture>
-				<info>Player.Bookmarks</info>
-			</control>
+			<include content="NaraPlaybackBookmarkMarkers">
+				<param name="inset" value="122" />
+				<param name="top" value="42" />
+				<param name="color" value="70FFFFFF" />
+			</include>
 		</control>
 		<control type="group">
 			<visible>!Window.IsVisible(playerprocessinfo)</visible>

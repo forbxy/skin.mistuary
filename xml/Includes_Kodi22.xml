@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include file="Includes_VideoTechnicalFlags.xml" />
+	<include file="Variables_Kodi22.xml" />
+	<include file="Includes_PlaybackKodi22.xml" />
+	<include file="Includes_PVR_Kodi22.xml" />
+	<include file="Includes_DialogVideoInfo_Versions.xml" />
+</includes>

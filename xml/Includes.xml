@@ -12,12 +12,11 @@
 	<include file="Includes_DialogAddonInfo.xml" />
 	<include file="Includes_SettingsOSD.xml" />
 	<include file="Includes_DialogSelect.xml" />
-	<include file="Includes_VideoTechnicalFlags.xml" />
+	<include file="Includes_VideoTechnicalFlagsCommon.xml" />
 	<include file="Includes_DialogVideoInfo_Hero.xml" />
 	<include file="Includes_DialogVideoInfo_Actions.xml" />
 	<include file="Includes_DialogVideoInfo_Cast.xml" />
 	<include file="Includes_DialogVideoInfo_TvEpisodes.xml" />
-	<include file="Includes_DialogVideoInfo_Versions.xml" />
 	<include file="Includes_MusicPlayer.xml" />
 	<include file="Includes_MusicBackground.xml" />
 	<include file="Includes_PlayerProcessInfo.xml" />
@@ -36,8 +35,12 @@
 	<include file="View_503_NowPlaying.xml" />
 	<include file="View_500_Wall.xml" />
 	<include file="Variables.xml" />
+	<!-- Kodi 比较整数标签时从短版本号读出主版本。根级文件条件在加载前求值。 -->
+	<include file="Includes_Kodi21.xml" condition="Integer.IsLess(System.BuildVersionShort,22)" />
+	<include file="Includes_Kodi22.xml" condition="Integer.IsGreaterOrEqual(System.BuildVersionShort,22)" />
 	<include condition="Integer.IsLessOrEqual(System.ScreenHeight,720)" file="Constants_720.xml" />
 	<include condition="Integer.IsGreater(System.ScreenHeight,720)" file="Constants_1080.xml" />
+	<expression name="mistuary_kodi22">Integer.IsGreaterOrEqual(System.BuildVersionShort,22)</expression>
 	<expression name="infodialog_active">Window.IsActive(musicinformation) | Window.IsActive(songinformation) | Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(pvrguideinfo) | Window.IsActive(pvrrecordinginfo) | Window.IsActive(pictureinfo) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml) | Window.IsVisible(script-embuary-image.xml)</expression>
 	<expression name="nara_tv_hierarchy_sidebar_locked">Window.IsActive(Videos) + [Container.Content(seasons) | Container.Content(episodes)]</expression>
 	<expression name="sidebar_visible">!$EXP[nara_tv_hierarchy_sidebar_locked] + [ControlGroup(9000).HasFocus | [Window.IsActive(Videos) + [Control.HasFocus(9000) | ControlGroup(9001).HasFocus | ControlGroup(9101).HasFocus]] | Control.HasFocus(6130) | Control.HasFocus(6131)]</expression>
@@ -487,7 +490,7 @@
 					<param name="flag_label" value="$VAR[AudioPropertyFlagVar]" />
 				</include>
 				<include content="MediaFlag">
-					<param name="flag_visible" value="VideoPlayer.SubtitlesEnabled + [!String.IsEmpty(VideoPlayer.SubtitleCodec) | !String.IsEmpty(VideoPlayer.SubtitlesLanguage)]" />
+					<param name="flag_visible" value="VideoPlayer.SubtitlesEnabled + [$EXP[mistuary_has_subtitle_codec] | !String.IsEmpty(VideoPlayer.SubtitlesLanguage)]" />
 					<param name="flag_label" value="$VAR[ActiveVideoPlayerSubtitleLanguage]" />
 				</include>
 			</control>
