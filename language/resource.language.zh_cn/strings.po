@@ -1093,7 +1093,7 @@ msgstr "播放"
 
 msgctxt "#31771"
 msgid "Interface"
-msgstr "界面"
+msgstr "外观"
 
 msgctxt "#31770"
 msgid "Media"
@@ -1429,4 +1429,4 @@ msgstr "默认"
 
 msgctxt "#31860"
 msgid "Home"
-msgstr "首页"
+msgstr "主界面"

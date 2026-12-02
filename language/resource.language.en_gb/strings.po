@@ -1314,7 +1314,7 @@ msgstr "Playback"
 
 msgctxt "#31771"
 msgid "Interface"
-msgstr "Interface"
+msgstr "Appearance"
 
 msgctxt "#31770"
 msgid "Media"
@@ -1650,4 +1650,4 @@ msgstr "Default"
 
 msgctxt "#31860"
 msgid "Home"
-msgstr "Home"
+msgstr "Main screen"
