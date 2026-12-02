@@ -98,7 +98,7 @@ msgstr "视频卡片评分"
 
 msgctxt "#31025"
 msgid "No favourites found. You can add items from media and other views by using the context menu."
-msgstr "未找到收藏项。您可以通过上下文菜单从媒体内容及其他视图中添加项目。"
+msgstr "未找到收藏项。可在媒体页面或其他视图的上下文菜单中添加。"
 
 msgctxt "#31026"
 msgid "Timeshift"
@@ -164,19 +164,19 @@ msgstr "播放列表选项"
 
 msgctxt "#31043"
 msgid "Set the type and add rules to create a smart playlist. These playlists are dynamic and include all media items from your database which apply to your chosen rules."
-msgstr "设定类型并添加规则来创建智能播放列表。这些播放列表通过你选用的规则动态从数据库所有媒体项目中选取。"
+msgstr "设置类型并添加规则来创建智能播放列表。列表按所选规则，从数据库全部媒体项目中动态汇总。"
 
 msgctxt "#31044"
 msgid "Add group"
-msgstr "增加组"
+msgstr "添加分组"
 
 msgctxt "#31045"
 msgid "Rename group"
-msgstr "更名组"
+msgstr "重命名分组"
 
 msgctxt "#31046"
 msgid "Delete group"
-msgstr "删除组"
+msgstr "删除分组"
 
 msgctxt "#31047"
 msgid "Movie title format"
@@ -224,7 +224,7 @@ msgstr "事件日志"
 
 msgctxt "#31068"
 msgid "Choose presets"
-msgstr "选择预置"
+msgstr "选择预设"
 
 msgctxt "#31072"
 msgid "Power Options"
@@ -260,7 +260,7 @@ msgstr "可视化效果设置"
 
 msgctxt "#31089"
 msgid "Available groups"
-msgstr "可用组"
+msgstr "可用分组"
 
 msgctxt "#31096"
 msgid "Local subtitle available"
@@ -272,7 +272,7 @@ msgstr "频道选项"
 
 msgctxt "#31098"
 msgid "Select your Kodi user profile[CR]to login and continue"
-msgstr "选择 Kodi 用户配置文件[CR]登录并继续"
+msgstr "选择 Kodi 用户配置文件[CR]以登录并继续"
 
 #. viewtype name
 msgctxt "#31099"
@@ -296,7 +296,7 @@ msgstr "墙"
 
 msgctxt "#31103"
 msgid "Enter text here..."
-msgstr "此处输入文本..."
+msgstr "在此输入文本……"
 
 msgctxt "#31104"
 msgid "Your media library is empty. Add a media source in Files, then scan it to browse your library."
@@ -336,7 +336,7 @@ msgstr "同一导演"
 
 msgctxt "#31126"
 msgid "Press OK to read plot"
-msgstr "按“确认”阅读剧情"
+msgstr "按“确定”查看剧情"
 
 msgctxt "#31127"
 msgid "Show icons"
@@ -348,7 +348,7 @@ msgstr "设置主菜单入口与各行显示内容。"
 
 msgctxt "#31130"
 msgid "How media info is shown: badges, ratings, titles and artwork."
-msgstr "设置媒体信息的显示方式：标识、评分、标题和封面。"
+msgstr "设置媒体信息的显示方式：标识、评分、标题与封面。"
 
 msgctxt "#31132"
 msgid "Select Program"
@@ -378,7 +378,7 @@ msgstr "播放速度"
 
 msgctxt "#31143"
 msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
-msgstr "尚未设置 PVR。使用 PVR，需选择一个 PVR 客户端插件并进行设置。详情请访问 http://kodi.wiki/view/PVR。"
+msgstr "尚未设置 PVR。使用 PVR 需先选择并设置一个 PVR 客户端插件。详情请访问 http://kodi.wiki/view/PVR。"
 
 msgctxt "#31144"
 msgid "Enter add-on browser"
@@ -412,7 +412,7 @@ msgstr "显示背景图"
 
 msgctxt "#31167"
 msgid "Animate background"
-msgstr "动态背景"
+msgstr "背景动画"
 
 #. Label of a setting
 
@@ -507,7 +507,7 @@ msgstr "最近更新的电视剧"
 
 msgctxt "#31621"
 msgid "Player Process Info"
-msgstr "播放器处理信息"
+msgstr "播放器进程信息"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -639,7 +639,7 @@ msgstr "音频语言"
 
 msgctxt "#31645"
 msgid "Off"
-msgstr "已关闭"
+msgstr "关闭"
 
 #: /xml/DialogPlayerProcessInfo.xml
 
@@ -807,7 +807,7 @@ msgstr "排序方式"
 
 msgctxt "#31689"
 msgid "Date added"
-msgstr "加入时间"
+msgstr "添加时间"
 
 #: /xml/Includes_MediaMenu.xml
 
@@ -957,7 +957,7 @@ msgstr "通透"
 
 msgctxt "#31725"
 msgid "Balanced"
-msgstr "均衡"
+msgstr "适中"
 
 msgctxt "#31726"
 msgid "Dense"
@@ -977,11 +977,11 @@ msgstr "播放中透明度"
 
 msgctxt "#31730"
 msgid "Page transparency — levels are tuned for the dark theme; the light theme looks lighter."
-msgstr "页面透明度 — 档位以透黑主题调校，透白主题下观感更浅。"
+msgstr "页面透明度：档位以透黑主题调校，透白主题下观感更浅。"
 
 msgctxt "#31731"
 msgid "Playback transparency — levels are tuned for the dark theme; the light theme looks lighter."
-msgstr "播放中透明度 — 档位以透黑主题调校，透白主题下观感更浅。"
+msgstr "播放中透明度：档位以透黑主题调校，透白主题下观感更浅。"
 
 msgctxt "#31733"
 msgid "Main rating source"
@@ -997,19 +997,19 @@ msgstr "启动时以选定用户自动登录，跳过用户选择界面。"
 
 msgctxt "#31736"
 msgid "Auto-scroll long plots instead of paging. Off by default."
-msgstr "长剧情简介自动滚动，无需手动翻页。默认关闭。"
+msgstr "长剧情简介以滚动代替翻页。默认关闭。"
 
 msgctxt "#31737"
 msgid "Cover order: custom folder → add-on sync → fallback; file name must match the library name."
-msgstr "封面读取顺序：自定义目录 → 插件同步 → 兜底图，文件名须与库名一致。"
+msgstr "封面读取顺序：自定义目录 → 插件同步 → 兜底图；文件名须与媒体库名一致。"
 
 msgctxt "#31738"
 msgid "Show resolution, audio and subtitle badges in media info. On by default."
-msgstr "在媒体信息中显示分辨率、音轨与字幕标识。默认开启。"
+msgstr "在媒体信息中显示分辨率、音频与字幕标识。默认开启。"
 
 msgctxt "#31739"
 msgid "Card badge shows My rating, Library rating or None; music cards show none. Default None."
-msgstr "卡片角标显示我的评分、媒体库评分或无；音乐卡片不显示。默认无。"
+msgstr "卡片角标显示你的评分、媒体库评分或无；音乐卡片不显示。默认无。"
 
 msgctxt "#31740"
 msgid "Source of the main rating: TMDb, IMDb, Douban or Auto. Default TMDb."
@@ -1025,7 +1025,7 @@ msgstr "页面、设置页面、侧栏与卡片的不透明度；档位越高越
 
 msgctxt "#31743"
 msgid "Opacity for the playback OSD and player controls; higher is more opaque. Light by default."
-msgstr "播放 OSD 与播放控制条的不透明度；档位越高越不透明。默认通透。"
+msgstr "播放中 OSD 与播放控制条的不透明度；档位越高越不透明。默认通透。"
 
 msgctxt "#31744"
 msgid "Media pages use fanart as background, other pages use the fallback image. On by default."
@@ -1113,15 +1113,15 @@ msgstr "对话框透明度"
 
 msgctxt "#31760"
 msgid "Dialog transparency — levels are tuned for the dark theme; the light theme looks lighter."
-msgstr "对话框透明度 — 档位以透黑主题调校，透白主题下观感更浅。"
+msgstr "对话框透明度：档位以透黑主题调校，透白主题下观感更浅。"
 
 msgctxt "#31761"
 msgid "Opacity of dialogs, menus, keyboard and settings popups; higher levels are more opaque. Default Dense."
-msgstr "对话框、菜单、键盘与弹出窗口的不透明度；档位越高越不透明。默认“偏实”。"
+msgstr "对话框、菜单、键盘与设置弹窗的不透明度；档位越高越不透明。默认偏实。"
 
 msgctxt "#31762"
 msgid "Technical flags as icons"
-msgstr "技术标识用图标"
+msgstr "技术标识以图标显示"
 
 msgctxt "#31763"
 msgid "Stop"
@@ -1169,7 +1169,7 @@ msgstr "使用 Emby 服务端搜索"
 
 msgctxt "#31781"
 msgid "Search original titles, full pinyin and initials via Emby; cast and genre need Chinese input. On by default."
-msgstr "经 Emby 服务端检索原始标题、全拼与首字母；演员、类型须中文输入。默认开启。"
+msgstr "经 Emby 服务端检索原始标题、全拼与首字母；演员与类型需中文输入。默认开启。"
 
 msgctxt "#31782"
 msgid "Show Douban rating on info page"
@@ -1265,7 +1265,7 @@ msgstr "媒体库无豆瓣评分时，在详情页联网获取。默认开启。
 
 msgctxt "#31813"
 msgid "From the current episode, add later episodes in the same season to the playlist. Earlier episodes are not added."
-msgstr "从当前集开始，将本季后续剧集加入播放列表；不加入当前集之前的剧集。"
+msgstr "从当前集起，把本季后续剧集加入播放列表，之前的剧集不加入。"
 
 msgctxt "#31814"
 msgid "File manager only: add later episode files or music tracks to the playlist. Movies are not supported."
@@ -1273,7 +1273,7 @@ msgstr "仅文件管理器：将后续剧集文件或音乐曲目加入播放列
 
 msgctxt "#31815"
 msgid "Requires Rest of season. After the season ends, add the first unwatched episode of the next season."
-msgstr "需开启按季补全；本季结束后加入下一季首个未观看剧集。"
+msgstr "需开启按季补全；本季结束后加入下一季第一个未看剧集。"
 
 msgctxt "#31816"
 msgid "Power"
@@ -1297,11 +1297,11 @@ msgstr "立即同步媒体库封面"
 
 msgctxt "#31822"
 msgid "Remember the playback position of file-manager videos and prompt to continue."
-msgstr "记录文件管理器中的视频播放位置，开始播放时提示继续播放。"
+msgstr "记录文件管理器中的视频播放位置，再次打开时提示继续播放。"
 
 msgctxt "#31823"
 msgid "Sync library covers from Emby; file names must match library names."
-msgstr "从 Emby 同步媒体库封面到本地；文件名须与库名一致。"
+msgstr "从 Emby 同步媒体库封面；文件名须与媒体库名一致。"
 
 msgctxt "#31825"
 msgid "Background dimming"
@@ -1385,7 +1385,7 @@ msgstr "无可用版本"
 
 msgctxt "#31849"
 msgid "Emby is connected, but the library is still empty. Sync your library first."
-msgstr "Emby 已连接，媒体库为空。请同步媒体库。"
+msgstr "Emby 已连接，但媒体库仍为空。请先同步媒体库。"
 
 msgctxt "#31850"
 msgid "Media library source"
