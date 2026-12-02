@@ -123,6 +123,9 @@
 					<onleft>5212</onleft>
 					<onright>5213</onright>
 					<onback>5216</onback>
+					<!-- 播放过渡遮罩：版本列表起播同样会关详情页。 -->
+					<onclick>SetProperty(VideoInfo.PlayVeil.Art,$INFO[Window(home).Property(infobackground)],home)</onclick>
+					<onclick>AlarmClock(VideoInfo.PlayVeilOff,ClearProperty(VideoInfo.PlayVeil.Art,home),00:30,silent)</onclick>
 					<onclick>Action(Play)</onclick>
 					<itemlayout width="992" height="124">
 						<include>VideoInfoVersionCard</include>

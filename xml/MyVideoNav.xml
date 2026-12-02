@@ -147,5 +147,41 @@
 				</control>
 			</control>
 		</control>
+		<!-- 播放过渡遮罩（与 Home.xml 同一套）：详情页是模态对话框，Kodi 起播前必定先关窗，
+		     关窗到全屏第一帧之间露出的就是本页的影片墙。属性由详情页三个播放入口写入，
+		     VideoFullScreen 的 <onunload> 清除，30s AlarmClock 兜底。
+		     层与详情页同构（剧照 + 底缘渐变 + 左 scrim），保证关窗那一下构图不跳。 -->
+		<control type="group">
+			<depth>DepthMax</depth>
+			<include>FullScreenDimensions</include>
+			<visible>!String.IsEmpty(Window(home).Property(VideoInfo.PlayVeil.Art)) + !Skin.HasSetting(no_fanart)</visible>
+			<animation effect="fade" start="100" end="0" time="220" tween="sine">Hidden</animation>
+			<control type="image">
+				<include>FullScreenDimensions</include>
+				<texture colordiffuse="fanart_void">colors/black.png</texture>
+			</control>
+			<control type="image">
+				<include>FullScreenDimensions</include>
+				<aspectratio>scale</aspectratio>
+				<texture background="true">$INFO[Window(home).Property(VideoInfo.PlayVeil.Art)]</texture>
+			</control>
+			<control type="image">
+				<include>FullScreenDimensions</include>
+				<aspectratio>stretch</aspectratio>
+				<texture colordiffuse="$VAR[NaraFanartVeilVar]">overlays/flixart-bottom.png</texture>
+			</control>
+			<control type="group">
+				<centerleft>50%</centerleft>
+				<width>1920</width>
+				<height>1080</height>
+				<control type="image">
+					<left>-120</left>
+					<width>1320</width>
+					<height>1080</height>
+					<aspectratio>stretch</aspectratio>
+					<texture colordiffuse="$VAR[NaraFanartVeilVar]">overlays/detail-left-scrim.png</texture>
+				</control>
+			</control>
+		</control>
 	</controls>
 </window>

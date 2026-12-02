@@ -44,6 +44,16 @@
 			<texture background="true" colordiffuse="primary_background">$VAR[NaraFallbackBackgroundVar]</texture>
 			<visible>![Player.HasVideo | Player.HasAudio | Player.HasGame]</visible>
 		</control>
+		<!-- 播放过渡：详情页关窗到起播之间弹出来的续播询问框（继续播放 / 从头播放）
+		     会盖在首页上，底图默认是 primary.jpg 兜底图 —— 那一下等于连跳两次图。
+		     详情页点播放时把剧照写进 VideoInfo.PlayVeil.Art，这里优先用它；
+		     起播 / 重开详情页会清掉该属性，所以作用域只限这一次过渡。 -->
+		<control type="image">
+			<include>FullScreenDimensions</include>
+			<aspectratio>scale</aspectratio>
+			<texture background="true">$INFO[Window(home).Property(VideoInfo.PlayVeil.Art)]</texture>
+			<visible>!String.IsEmpty(Window(home).Property(VideoInfo.PlayVeil.Art)) + ![Player.HasVideo | Player.HasAudio | Player.HasGame]</visible>
+		</control>
 	</include>
 	<!-- 面板投影：不提高任何不透明度，靠「浮在背景之上」的暗示提升可读性感知。
 	     独立 include，由 NaraDialogGlassSurface 无条件注入 ——

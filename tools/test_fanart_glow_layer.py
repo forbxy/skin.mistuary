@@ -200,7 +200,9 @@ class VeilSettingTests(unittest.TestCase):
     """背景压暗：四档，乘在阅读遮罩 / 底缘渐变 / 详情·季页左遮罩上。"""
 
     TARGETS = {
-        'Home.xml': 3,
+        # Home.xml 5 = 阅读遮罩 / 底缘渐变 / 左侧 scrim + 播放过渡遮罩（PlayVeil）的
+        # 底缘渐变与左 scrim —— 遮罩必须跟「背景压暗」同一口径，否则起播前会亮一下。
+        'Home.xml': 5,
         'Includes_Search.xml': 1,
         'DialogVideoInfo.xml': 2,
         'View_51_Poster.xml': 2,

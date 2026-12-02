@@ -74,6 +74,11 @@
 						<ondown>50</ondown>
 						<onleft>5003</onleft>
 						<onright>5001</onright>
+						<!-- 播放过渡：Kodi 起播前会强制关掉详情页，关窗瞬间露出首页卡片。
+						     先把详情页这张剧照存到 home，首页用同图满屏盖住这段空档；
+						     起播（VideoFullScreen onload）/ 重开详情页时清除，15s 兜底。 -->
+						<onclick>SetProperty(VideoInfo.PlayVeil.Art,$INFO[Window(home).Property(infobackground)],home)</onclick>
+						<onclick>AlarmClock(VideoInfo.PlayVeilOff,ClearProperty(VideoInfo.PlayVeil.Art,home),00:30,silent)</onclick>
 						<onclick condition="String.IsEqual(ListItem.DBType,tvshow)">PlayMedia(videodb://tvshows/titles/$INFO[ListItem.DBID]/,resume,tvshowtarget)</onclick>
 						<onclick condition="String.IsEqual(ListItem.DBType,tvshow)">Dialog.Close(movieinformation,true)</onclick>
 						<onclick condition="!String.IsEqual(ListItem.DBType,tvshow)">SendClick(8)</onclick>

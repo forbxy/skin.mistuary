@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <window>
 	<defaultcontrol></defaultcontrol>
+	<!-- 播放过渡遮罩活到退出播放为止：Home/MyVideoNav 读 VideoInfo.PlayVeil.Art。
+	     不能在 <onload> 清 —— 那时全屏窗口还没画出第一帧，清掉会露出下层首页。 -->
+	<onunload>ClearProperty(VideoInfo.PlayVeil.Art,home)</onunload>
 	<controls>
 		<control type="group" id="0">
 			<control type="label" id="10">

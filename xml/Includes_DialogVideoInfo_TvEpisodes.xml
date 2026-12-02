@@ -151,6 +151,9 @@
 				<onright>5101</onright>
 				<onup>5100</onup>
 				<ondown>5101</ondown>
+				<!-- 播放过渡遮罩：同详情页播放键，先把当前剧照存到 home 再起播。 -->
+				<onclick>SetProperty(VideoInfo.PlayVeil.Art,$INFO[Window(home).Property(infobackground)],home)</onclick>
+				<onclick>AlarmClock(VideoInfo.PlayVeilOff,ClearProperty(VideoInfo.PlayVeil.Art,home),00:30,silent)</onclick>
 				<onclick>Action(Play)</onclick>
 				<onclick>Dialog.Close(movieinformation,true)</onclick>
 				<itemlayout width="356" height="239">

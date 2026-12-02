@@ -9,6 +9,8 @@
 	<onload>SetProperty(infobackground,$ESCINFO[ListItem.Art(fanart)],home)</onload>
 	<!-- Keep the backdrop owner stable while other modal dialogs are open. -->
 	<onload>SetProperty(VideoInfo.FanartSource,$VAR[NaraVideoInfoFanartSourceVar])</onload>
+	<!-- 续播询问框被取消时 Kodi 会重新 Open() 本页；清掉播放过渡遮罩，避免下次关窗复用旧剧照。 -->
+	<onload>ClearProperty(VideoInfo.PlayVeil.Art,home)</onload>
 	<!-- 豆瓣评分来自可选插件：先清掉上一条的状态，避免详情页切换时闪旧分数；
 	     只对电影/剧集请求，单集与季不显示豆瓣。 -->
 	<onload>ClearProperty(Mistuary.Rating.Status,home)</onload>
